@@ -1,8 +1,7 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class frmlogin
     Inherits System.Windows.Forms.Form
 
-    'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(disposing As Boolean)
         Try
@@ -14,12 +13,8 @@ Partial Class frmlogin
         End Try
     End Sub
 
-    'Required by the Windows Form Designer
     Private components As System.ComponentModel.IContainer
 
-    'NOTE: The following procedure is required by the Windows Form Designer
-    'It can be modified using the Windows Form Designer.
-    'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmlogin))
@@ -35,9 +30,7 @@ Partial Class frmlogin
         lblsubtitle = New Label()
         pnlLogin.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' pnlLogin
-        ' 
+
         pnlLogin.BackgroundImage = CType(resources.GetObject("pnlLogin.BackgroundImage"), Image)
         pnlLogin.BackgroundImageLayout = ImageLayout.Center
         pnlLogin.BorderStyle = BorderStyle.FixedSingle
@@ -54,9 +47,7 @@ Partial Class frmlogin
         pnlLogin.Name = "pnlLogin"
         pnlLogin.Size = New Size(420, 502)
         pnlLogin.TabIndex = 0
-        ' 
-        ' btnExit
-        ' 
+
         btnExit.BackColor = Color.Red
         btnExit.FlatStyle = FlatStyle.Popup
         btnExit.Font = New Font("Showcard Gothic", 9F, FontStyle.Bold Or FontStyle.Italic, GraphicsUnit.Point, CByte(0))
@@ -67,9 +58,7 @@ Partial Class frmlogin
         btnExit.TabIndex = 8
         btnExit.Text = "EXIT"
         btnExit.UseVisualStyleBackColor = False
-        ' 
-        ' btnClear
-        ' 
+
         btnClear.BackColor = Color.DarkKhaki
         btnClear.Cursor = Cursors.Hand
         btnClear.FlatStyle = FlatStyle.Popup
@@ -81,9 +70,7 @@ Partial Class frmlogin
         btnClear.TabIndex = 7
         btnClear.Text = "CLEAR"
         btnClear.UseVisualStyleBackColor = False
-        ' 
-        ' btnlogin
-        ' 
+
         btnlogin.BackColor = Color.ForestGreen
         btnlogin.FlatStyle = FlatStyle.Popup
         btnlogin.Font = New Font("Showcard Gothic", 10.2F, FontStyle.Bold Or FontStyle.Italic, GraphicsUnit.Point, CByte(0))
@@ -94,17 +81,13 @@ Partial Class frmlogin
         btnlogin.TabIndex = 6
         btnlogin.Text = "SIGN IN"
         btnlogin.UseVisualStyleBackColor = False
-        ' 
-        ' txtpassword
-        ' 
+
         txtpassword.Font = New Font("Vladimir Script", 10.2F, FontStyle.Bold Or FontStyle.Italic, GraphicsUnit.Point, CByte(0))
         txtpassword.Location = New Point(100, 242)
         txtpassword.Name = "txtpassword"
         txtpassword.Size = New Size(221, 28)
         txtpassword.TabIndex = 5
-        ' 
-        ' lblpassword
-        ' 
+
         lblpassword.AutoSize = True
         lblpassword.BackColor = Color.Transparent
         lblpassword.Font = New Font("Showcard Gothic", 10.2F, FontStyle.Bold Or FontStyle.Italic, GraphicsUnit.Point, CByte(0))
@@ -114,17 +97,13 @@ Partial Class frmlogin
         lblpassword.Size = New Size(112, 21)
         lblpassword.TabIndex = 4
         lblpassword.Text = "Password"
-        ' 
-        ' TextBox1
-        ' 
+
         TextBox1.Font = New Font("Vladimir Script", 9F, FontStyle.Bold Or FontStyle.Italic, GraphicsUnit.Point, CByte(0))
         TextBox1.Location = New Point(100, 176)
         TextBox1.Name = "TextBox1"
         TextBox1.Size = New Size(221, 26)
         TextBox1.TabIndex = 3
-        ' 
-        ' lblusername
-        ' 
+
         lblusername.AutoSize = True
         lblusername.BackColor = Color.Transparent
         lblusername.Font = New Font("Showcard Gothic", 9F, FontStyle.Bold Or FontStyle.Italic, GraphicsUnit.Point, CByte(0))
@@ -134,9 +113,7 @@ Partial Class frmlogin
         lblusername.Size = New Size(95, 18)
         lblusername.TabIndex = 2
         lblusername.Text = "Username"
-        ' 
-        ' kkk
-        ' 
+
         kkk.AutoSize = True
         kkk.BackColor = Color.Transparent
         kkk.Font = New Font("Segoe UI Emoji", 10.8F, FontStyle.Bold Or FontStyle.Italic, GraphicsUnit.Point, CByte(0))
@@ -145,9 +122,7 @@ Partial Class frmlogin
         kkk.Size = New Size(178, 24)
         kkk.TabIndex = 1
         kkk.Text = "Sign in to continue"
-        ' 
-        ' lblsubtitle
-        ' 
+
         lblsubtitle.AutoSize = True
         lblsubtitle.BackColor = Color.Transparent
         lblsubtitle.Font = New Font("Modern No. 20", 13.7999992F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
@@ -157,9 +132,7 @@ Partial Class frmlogin
         lblsubtitle.TabIndex = 0
         lblsubtitle.Text = "WELCOME BACK"
         lblsubtitle.TextAlign = ContentAlignment.TopCenter
-        ' 
-        ' frmlogin
-        ' 
+
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.Black

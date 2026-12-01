@@ -1,0 +1,235 @@
+================================================================================
+ EVENT TICKETING SYSTEM - VARIABLE DOCUMENTATION
+ Every variable, field and constant in the VB.NET project, with its data type
+ and the reason that type was chosen. Groups are marked; LOGIN variables are
+ called out clearly in GROUP B.
+================================================================================
+
+
+#==============================================================================
+# GROUP A - DATABASE AND APPLICATION SETTINGS
+#==============================================================================
+# Name                | Type    | Reason
+#---------------------+---------+------------------------------------------------
+# initialized         | Boolean | Module flag: "schema already created?". Two states
+#                     |         | only, and it must survive between calls, so it is a
+#                     |         | module-level Boolean rather than a local.
+# DbPath              | String  | A file path is text (letters, ':', '\'). Read-only
+#                     |         | property so no code can reassign it by accident.
+# DataStore.Stamp()   | String  | Timestamps are stored as ISO-like text in SQLite
+#                     |         | ("yyyy-MM-dd HH:mm") so they sort correctly as text.
+# DataStore.Money()   | String  | Display text ("1,234.50"). The NUMBER stays integer
+#                     |         | cents; only the formatted output is a String.
+#
+# Fixed values used by the code (constants in effect):
+#   "Gate A"                 default gate for verification (String)
+#   "USED" / "REFUNDED" / "VALID"  ticket status codes (String)
+#   "ORGANIZER" / "SCANNER"  role names (String)
+#   "N2"                     money number format (String)
+
+
+#==============================================================================
+# GROUP B - LOGIN AND SESSION VARIABLES              *** LOGIN / SECURITY ***
+#==============================================================================
+# These are the variables that make sign-in work. They are the only place where
+# a password is handled.
+#
+# Name                     | Type     | Reason
+#--------------------------+----------+------------------------------------------
+# lblResult                | Label    | Control that shows login errors. It must
+#                          |          | exist for the life of the form, so it is a
+#                          |          | form-level field (Private), not a local.
+# user                     | String   | The typed username. Text: usernames may hold
+#                          |          | digits, dots or underscores and are never
+#                          |          | calculated with.
+# pass                     | String   | The typed password. Text, never a number, so
+#                          |          | leading zeros and symbols survive.
+# row                      | DataRow  | The matched user row or Nothing. A row can
+#                          |          | hold several columns of different types, which
+#                          |          | a single String or Integer could not.
+# CurrentUserName          | String   | Session field (Shared on frmDashboard). The
+#                          |          | signed-in user's full name; text.
+# CurrentUserRole          | String   | Session field. "ORGANIZER" or "SCANNER";
+#                          |          | compared, never counted, so text is right.
+#
+# The password itself is NOT kept after Login() returns: only the name and role
+# are stored, so a stolen session cannot leak the password.
+
+
+#==============================================================================
+# GROUP C - DATABASE FIELDS (SQLite columns and their VB.NET types)
+#==============================================================================
+# users
+#   id          INTEGER -> Integer  identity key, whole number
+#   username    TEXT    -> String   text, unique
+#   password    TEXT    -> String   text (clear text in this phase)
+#   full_name   TEXT    -> String   text
+#   role        TEXT    -> String   ORGANIZER / SCANNER
+#   created_at  TEXT    -> String   "yyyy-MM-dd HH:mm" timestamp
+#
+# events
+#   id          INTEGER -> Integer  identity key
+#   name        TEXT    -> String
+#   venue       TEXT    -> String
+#   event_date  TEXT    -> String   stored as text so it sorts and prints exactly
+#   capacity    INTEGER -> Integer  seat count, whole number
+#   price_cents INTEGER -> Integer  money in cents: exact, unlike Decimal/Double
+#   status      TEXT    -> String   PUBLISHED
+#   created_at  TEXT    -> String
+#
+# orders
+#   id          INTEGER -> Integer
+#   event_id    INTEGER -> Integer  foreign key
+#   buyer_name  TEXT    -> String
+#   buyer_email TEXT    -> String   may be NULL
+#   quantity    INTEGER -> Integer
+#   amount_cents INTEGER-> Integer  exact money
+#   status      TEXT    -> String   PAID
+#   created_at  TEXT    -> String
+#
+# tickets
+#   id            INTEGER -> Integer
+#   order_id      INTEGER -> Integer
+#   event_id      INTEGER -> Integer
+#   code          TEXT    -> String  unique ticket code
+#   buyer_name    TEXT    -> String
+#   seat_no       INTEGER -> Integer
+#   status        TEXT    -> String  VALID / USED / REFUNDED
+#   gate          TEXT    -> String  NULL until admitted
+#   issued_at     TEXT    -> String
+#   checked_in_at TEXT    -> String  NULL until admitted
+
+
+#==============================================================================
+# GROUP D - MODULE-LEVEL VARIABLES (DataStore.vb)
+#==============================================================================
+# Name          | Type             | Reason
+#---------------+------------------+----------------------------------------------
+# initialized   | Boolean          | One-time guard; lifetime = whole application.
+# connection    | SqliteConnection | Open connection inside Using: disposed at the
+#               |                  | end of each call, so it has the shortest
+#               |                  | possible lifetime and cannot leak.
+# cmd           | SqliteCommand    | One SQL statement; typed object instead of a
+#               |                  | String so parameters can be bound safely.
+# reader        | SqliteDataReader | Forward-only result stream; disposed by Using.
+# dt            | DataTable        | Holds query results for the grid and login
+#               |                  | row; supports columns of mixed types.
+# status        | String           | Ticket status read from the database.
+# buyer         | String           | Buyer name for the admission message.
+# sql           | String           | SQL text built in the calling code.
+# cents         | Object           | Money value coming from SQL (might be Long or
+#               |                  | Decimal); converted with CDec only for display.
+
+
+#==============================================================================
+# GROUP E - FORM CONTROLS
+#==============================================================================
+# frmlogin (login form)
+#   pnlLogin      Panel     container for the login controls
+#   lblsubtitle   Label     "WELCOME BACK"
+#   kkk           Label     "Sign in to continue"
+#   lblusername   Label     "Username"
+#   TextBox1      TextBox   username input (kept from the original designer)
+#   lblpassword   Label     "Password"
+#   txtpassword   TextBox   password input; PasswordChar set at run time
+#   btnlogin      Button    SIGN IN
+#   btnClear      Button    CLEAR
+#   btnExit       Button    EXIT
+#   lblResult     Label     created in frmlogin_Load; shows hints and errors
+#
+# frmDashboard (dashboard form)
+#   pnlSidebar    Panel     holds the navigation buttons
+#   lblAppName    Label     "EVENT TICKETING"
+#   btnDashboard  Button    DASHBOARD
+#   btnevents     Button    MANAGE EVENTS
+#   btnCustomers  Button    CUSTOMERS
+#   btnBookings   Button    TICKET BOOKINGS
+#   btnPayment    Button    PAYMENTS
+#   btnVerify     Button    VERIFY TICKETS
+#   btnReports    Button    REPORTS
+#   btnSettings   Button    SETTINGS
+#   Button5       Button    LOGOUT
+#   lblTitle      Label     created at run time; current section name
+#   lblUser       Label     created at run time; signed-in user and role
+#   lblSummary    Label     created at run time; one-line explanation/totals
+#   lblCode       Label     "Ticket code" (verify section only)
+#   txtCode       TextBox   ticket code to verify (verify section only)
+#   btnVerifyNow  Button    VERIFY (verify section only)
+#   lblVerifyResult Label   OK / ERROR message (verify section only)
+#   dgvData       DataGridView  the table for every section
+#   lblStatus     Label     last admission/rejection message
+#   btnRefresh    Button    reloads the current section
+
+
+#==============================================================================
+# GROUP F - LOCAL VARIABLES INSIDE PROCEDURES
+#==============================================================================
+# Name           | Type       | Procedure                | Reason
+#----------------+------------+--------------------------+------------------------
+# user           | String     | btnlogin_Click           | typed username
+# pass           | String     | btnlogin_Click           | typed password
+# row            | DataRow    | btnlogin_Click           | matched user record
+# dashboard      | frmDashboard| btnlogin_Click          | form object to show
+# totals         | DataTable  | LoadDashboard            | one-row totals query
+# row            | DataRow    | LoadDashboard            | totals row
+# isVerify       | Boolean    | ShowSection              | which controls to show
+# section        | String     | ShowSection              | section name
+# result         | String     | btnVerifyNow_Click       | "OK|message" from DataStore
+# parts          | String()   | btnVerifyNow_Click       | split result into two
+# login          | frmlogin   | btnLogout_Click          | login form to reopen
+# conn/cmd/reader| typed ADO  | DataStore methods        | scoped to one Using block
+
+
+#==============================================================================
+# GROUP G - SCOPE AND LIFETIME
+#==============================================================================
+# Kind                     | Example                  | Lifetime
+#--------------------------+--------------------------+----------------------------
+# Local (Dim in a Sub)     | user, pass, row          | while the procedure runs
+# Form field (Private)     | lblResult, dgvData       | while the form is open
+# Shared field             | CurrentUserName          | whole application run
+# Module field (Private)   | initialized              | whole application run
+# Using-scoped object      | conn, cmd, reader        | ended and disposed at End Using
+# Property (read-only)     | DbPath                   | until the application ends
+#
+# There is no Static variable in this project: counters that must outlive a form
+# (totals, sold, checked in) live in the database and are re-queried, so closing
+# and reopening the dashboard can never show stale numbers.
+
+
+#==============================================================================
+# GROUP H - NAMING RULES
+#==============================================================================
+# Prefix  | Type               | Example
+#---------+--------------------+-----------------------------------------------
+# lbl     | Label              | lblTitle, lblResult
+# txt     | TextBox            | txtCode, txtpassword
+# btn     | Button             | btnVerifyNow, btnRefresh
+# dgv     | DataGridView       | dgvData
+# pnl     | Panel              | pnlLogin, pnlSidebar
+# frm     | Form class         | frmlogin, frmDashboard
+# (none)  | local data value   | user, pass, row, totals, result
+# Current | session field      | CurrentUserName, CurrentUserRole
+
+
+#==============================================================================
+# GROUP I - LAB SHEET DATA TYPES vs VB.NET TYPES
+#==============================================================================
+# Lab type | VB.NET type used      | Where                     | Why
+#----------+-----------------------+---------------------------+------------------
+# Integer  | Integer               | capacity, quantity, ids   | whole numbers
+# Long     | Integer / Long (SQL)  | SQLite row ids            | SQLite INTEGER can
+#          |                       |                           | exceed 32 bits; ADO
+#          |                       |                           | returns Long when needed
+# Double   | Double                | never for money           | approximate; used only
+#          |                       |                           | inside formatting
+# Decimal  | Decimal (CDec)        | DataStore.Money()         | exact decimal math for
+#          |                       |                           | display; storage stays
+#          |                       |                           | integer cents
+# String   | String                | names, codes, paths, SQL  | text with symbols
+# Char     | Char / String(1)      | status and role letters   | single characters
+# Boolean  | Boolean               | initialized, isVerify     | two states
+# Date     | Date / DateTime       | Stamp()                   | date arithmetic and
+#          |                       |                           | formatting
+================================================================================
+ END OF FILE
